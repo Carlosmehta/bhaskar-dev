@@ -1,59 +1,18 @@
-"use client";
+import CustomCursor from "@/components/CustomCursor";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import PaperFilters from "@/components/PaperFilters";
 
-import { motion } from "framer-motion";
-
-const navItems = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
-];
-
-export default function Navbar() {
+export default function Home() {
   return (
-    <motion.header
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed left-0 top-0 z-50 w-full"
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
+    <>
+      <PaperFilters />
+      <CustomCursor />
+      <Navbar />
 
-        {/* Logo */}
-        <a
-          href="/"
-          className="group relative text-sm font-semibold tracking-[0.2em]"
-        >
-          BHASKAR<span className="text-white/30">.</span>
-
-          <span className="absolute -bottom-2 left-0 h-px w-0 bg-white transition-all duration-500 group-hover:w-full" />
-        </a>
-
-        {/* Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="group relative text-xs uppercase tracking-[0.2em] text-white/45 transition-colors duration-300 hover:text-white"
-            >
-              {item.name}
-
-              <span className="absolute -bottom-2 left-0 h-px w-0 bg-white transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </div>
-
-        {/* Availability */}
-        <div className="hidden items-center gap-2 sm:flex">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
-
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">
-            Available
-          </span>
-        </div>
-
-      </nav>
-    </motion.header>
+      <main className="flex-1">
+        <Hero />
+      </main>
+    </>
   );
 }

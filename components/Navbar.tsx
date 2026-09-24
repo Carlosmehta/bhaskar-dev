@@ -23,7 +23,7 @@ export default function Navbar() {
           {/* Logo */}
 
           <a
-            href="/"
+            href="#home"
             className="text-sm font-semibold tracking-[0.2em]"
           >
             BHASKAR<span className="text-white/30">.</span>
