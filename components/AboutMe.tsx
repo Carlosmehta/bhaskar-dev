@@ -27,7 +27,7 @@ export default function AboutMe() {
           ABOUT ME
         </h1>
         <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-          With over five years of experience, I specialize in DevSecOps —
+          With over 3+ of experience, I specialize in DevSecOps —
           securing pipelines, hardening infrastructure, and I love
           collaborating with teams who care about shipping safely.
         </p>
