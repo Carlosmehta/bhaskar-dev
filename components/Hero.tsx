@@ -48,7 +48,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 0.7, delay: 0.7 }}
-        className="absolute right-[13%] top-[20%] hidden xl:block"
+        className="absolute right-10 top-[22%] hidden xl:block"
       >
         <StickyNote rotate={-4}>
           Clean infrastructure is freedom — powered by automation.
@@ -59,7 +59,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.9, rotate: 8 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 0.7, delay: 0.9 }}
-        className="absolute right-[15%] top-[58%] hidden xl:block"
+        className="absolute right-24 top-[62%] hidden xl:block"
       >
         <StickyNote rotate={3}>Build things that make the world work better.</StickyNote>
       </motion.div>

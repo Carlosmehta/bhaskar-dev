@@ -21,7 +21,7 @@ export default function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-6 py-5">
         <nav className="grid grid-cols-[auto_1fr_auto] items-center gap-4">
-          <Link href="/" aria-label="Home" className="block md:ml-[10vw]">
+          <Link href="/" aria-label="Home" className="block">
             <Image
               src="/sun.webp"
               alt="Bhaskar Mehta"
