@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --color-accent: #f5b700;
+  --color-paper: #f2f0ea;
+}
+
 :root {
   --background: #050505;
   --foreground: #f5f5f5;
@@ -28,7 +36,7 @@ body {
     ),
     var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 a {
