@@ -107,14 +107,14 @@ export default function Projects() {
                 </div>
               </div>
 
-              
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/60 px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black transition-colors"
-              >
-                Live Project
-              </a>
+                 
+  href={project.link}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="rounded-full border border-white/60 px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black transition-colors"
+>
+  Live Project
+</a>	
             </div>
 
             {/* Image collage */}
