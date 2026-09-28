@@ -5,8 +5,8 @@ type Project = {
   name: string;
   category: string;
   link: string;
-  images: [string, string, string]; // big, small-top, small-bottom
-  fallback: [string, string, string]; // gradient placeholders
+  images: [string, string, string];
+  fallback: [string, string, string];
 };
 
 const projects: Project[] = [
@@ -48,20 +48,26 @@ const projects: Project[] = [
   },
 ];
 
+const cardClass =
+  "sticky rounded-[2rem] md:rounded-[3rem] border border-white/30 bg-black p-4 md:p-8 shadow-2xl shadow-black";
+
+const pillClass =
+  "rounded-full border border-white/60 px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black transition-colors";
+
 function Tile({
   src,
   gradient,
-  className,
+  extra,
 }: {
   src: string;
   gradient: string;
-  className: string;
+  extra: string;
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br ${gradient} ${className}`}
+      className={`relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br ${gradient} ${extra}`}
     >
-      {src && (
+      {src ? (
         <Image
           src={src}
           alt=""
@@ -69,7 +75,7 @@ function Tile({
           sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover"
         />
-      )}
+      ) : null}
     </div>
   );
 }
@@ -88,10 +94,9 @@ export default function Projects() {
         {projects.map((project, i) => (
           <article
             key={project.number}
-            className="sticky rounded-[2rem] md:rounded-[3rem] border border-white/30 bg-black p-4 md:p-8 shadow-2xl shadow-black"
+            className={cardClass}
             style={{ top: `${96 + i * 56}px` }}
           >
-            {/* Header row */}
             <div className="flex items-center justify-between mb-4 md:mb-6">
               <div className="flex items-center gap-4">
                 <span className="font-display text-4xl md:text-6xl leading-none text-white">
@@ -107,32 +112,31 @@ export default function Projects() {
                 </div>
               </div>
 
-                 
-  href={project.link}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="rounded-full border border-white/60 px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black transition-colors"
->
-  Live Project
-</a>	
+              
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillClass}
+              >
+                Live Project
+              </a>
             </div>
 
-            {/* Image collage */}
             <div className="grid grid-cols-3 grid-rows-2 gap-3 md:gap-4 h-[240px] md:h-[380px]">
               <Tile
                 src={project.images[0]}
                 gradient={project.fallback[0]}
-                className="col-span-2 row-span-2"
+                extra="col-span-2 row-span-2"
               />
               <Tile
                 src={project.images[1]}
                 gradient={project.fallback[1]}
-                className=""
+                extra=""
               />
               <Tile
                 src={project.images[2]}
                 gradient={project.fallback[2]}
-                className=""
+                extra=""
               />
             </div>
           </article>
