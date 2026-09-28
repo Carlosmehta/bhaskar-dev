@@ -112,12 +112,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={pillClass}
-              >
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className={pillClass}>
                 Live Project
               </a>
             </div>
