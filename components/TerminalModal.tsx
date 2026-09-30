@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 
 const EMAIL = "you@example.com";
-const STATION = "BHASKAR TERMINAL";
-const TERMINAL_ID = "CONTACT-01";
 
 const letters: { char: string; tile: "white" | "yellow"; rotate: number }[] = [
   { char: "B", tile: "white", rotate: -4 },
@@ -17,7 +15,7 @@ const letters: { char: string; tile: "white" | "yellow"; rotate: number }[] = [
 ];
 
 const fieldClass =
-  "w-full bg-transparent border-b border-green-800/60 py-1 font-terminal text-base md:text-lg text-green-400 crt-glow placeholder:text-green-800 outline-none focus:border-green-400 transition-colors";
+  "flex-1 bg-transparent border-none font-terminal text-[clamp(14px,1.6vw,20px)] text-green-400 crt-glow placeholder:text-green-800 outline-none";
 
 type Status = "form" | "sending" | "done" | "error";
 
@@ -39,7 +37,6 @@ export default function TerminalModal({
 }) {
   const [status, setStatus] = useState<Status>("form");
   const [visibleLines, setVisibleLines] = useState(0);
-  const [clock, setClock] = useState("");
 
   useEffect(() => {
     if (!open) {
@@ -50,14 +47,6 @@ export default function TerminalModal({
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const tick = () => setClock(new Date().toLocaleTimeString("en-GB"));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
   }, [open]);
 
   useEffect(() => {
@@ -96,7 +85,6 @@ export default function TerminalModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black">
-      {/* Monitor photo fills the entire viewport */}
       <div className="relative h-full w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -113,8 +101,7 @@ export default function TerminalModal({
           X
         </button>
 
-        {/* Screen content, positioned over the green screen area of the photo.
-            Measured from your image: adjust these percentages if they drift. */}
+        {/* Screen content, positioned over the green screen area of the photo */}
         <div
           className="crt-screen crt-flicker absolute overflow-y-auto"
           style={{
@@ -122,46 +109,40 @@ export default function TerminalModal({
             left: "25%",
             right: "21%",
             bottom: "27%",
-            padding: "2% 3%",
+            padding: "3% 4%",
           }}
         >
-          <div className="flex items-start justify-between font-terminal text-green-400 crt-glow">
-            <div>
-              <p className="text-sm md:text-base">{STATION}</p>
-              <p className="text-[10px] md:text-xs text-green-600">
-                TERMINAL: {TERMINAL_ID}
-              </p>
-            </div>
-            <div className="text-right">
-              <p className="text-[10px] md:text-xs text-green-600">
-                USER: GUEST
-              </p>
-              <p className="text-[10px] md:text-xs text-green-600">{clock}</p>
-            </div>
-          </div>
-
-          <div className="my-1.5 border-t border-green-900" />
-
-          <div className="mb-2 flex items-center gap-1.5">
+          {/* Logo + name tiles, large like the reference */}
+          <div className="mb-[6%] flex items-center gap-[2%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sun.webp" alt="" className="h-4 w-4 md:h-5 md:w-5" />
-            <div className="flex gap-0.5">
+            <img
+              src="/sun.webp"
+              alt=""
+              className="w-[12%] max-w-[64px] min-w-[28px]"
+            />
+            <div className="flex gap-[0.4vw]">
               {letters.map((l, i) => (
                 <span
                   key={i}
                   style={{ transform: `rotate(${l.rotate}deg)` }}
-                  className={`flex h-3.5 w-3.5 md:h-4 md:w-4 items-center justify-center rounded-sm text-[8px] md:text-[10px] font-bold text-black shadow ${
+                  className={`flex items-center justify-center rounded-sm font-bold text-black shadow ${
                     l.tile === "yellow" ? "bg-amber-400" : "bg-white"
                   }`}
+                  style-width="true"
                 >
-                  {l.char}
+                  <span
+                    style={{ transform: `rotate(${l.rotate}deg)` }}
+                    className="flex h-[clamp(20px,4vw,48px)] w-[clamp(20px,4vw,48px)] items-center justify-center text-[clamp(11px,2vw,26px)]"
+                  >
+                    {l.char}
+                  </span>
                 </span>
               ))}
             </div>
           </div>
 
           {status === "form" || status === "sending" || status === "error" ? (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-[4%]">
               <input
                 type="checkbox"
                 name="botcheck"
@@ -169,53 +150,48 @@ export default function TerminalModal({
                 tabIndex={-1}
                 autoComplete="off"
               />
-              <label className="font-terminal text-xs md:text-sm text-green-400 crt-glow">
-                NAME:
+              <div className="flex items-baseline gap-2 font-terminal text-[clamp(14px,1.8vw,22px)] text-green-400 crt-glow">
+                <span className="shrink-0">NAME&nbsp;&nbsp;:</span>
                 <input name="name" required className={fieldClass} />
-              </label>
-              <label className="font-terminal text-xs md:text-sm text-green-400 crt-glow">
-                E-MAIL:
+              </div>
+              <div className="flex items-baseline gap-2 font-terminal text-[clamp(14px,1.8vw,22px)] text-green-400 crt-glow">
+                <span className="shrink-0">E-MAIL :</span>
                 <input
                   name="email"
                   type="email"
                   required
                   className={fieldClass}
                 />
-              </label>
-              <label className="font-terminal text-xs md:text-sm text-green-400 crt-glow">
-                PHONE:
+              </div>
+              <div className="flex items-baseline gap-2 font-terminal text-[clamp(14px,1.8vw,22px)] text-green-400 crt-glow">
+                <span className="shrink-0">PHONE&nbsp;:</span>
                 <input name="phone" className={fieldClass} />
-              </label>
-              <label className="font-terminal text-xs md:text-sm text-green-400 crt-glow">
-                MESSAGE:
-                <textarea
-                  name="message"
-                  required
-                  rows={2}
-                  className={fieldClass}
-                />
-              </label>
+              </div>
+              <div className="flex items-baseline gap-2 font-terminal text-[clamp(14px,1.8vw,22px)] text-green-400 crt-glow">
+                <span className="shrink-0">MESSAGE :</span>
+                <input name="message" required className={fieldClass} />
+              </div>
 
-              <hr className="border-t-2 border-blue-500" />
+              <hr className="mt-[2%] border-t-2 border-blue-500" />
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="self-start font-terminal text-xs md:text-sm text-green-400 crt-glow hover:text-green-200 disabled:opacity-50"
+                className="mt-[4%] self-start font-terminal text-[clamp(13px,1.6vw,18px)] text-green-400 crt-glow hover:text-green-200 disabled:opacity-50"
               >
                 {status === "sending" ? "TRANSMITTING..." : "[ SUBMIT ]"}
               </button>
 
               {status === "error" && (
-                <p className="font-terminal text-[10px] text-red-500">
+                <p className="font-terminal text-xs text-red-500">
                   TRANSMISSION FAILED — email {EMAIL} directly.
                 </p>
               )}
             </form>
           ) : (
             <div>
-              <hr className="mb-2 border-t-2 border-blue-500" />
-              <pre className="font-terminal text-xs md:text-sm leading-relaxed text-green-400 crt-glow whitespace-pre-wrap">
+              <hr className="mb-[3%] border-t-2 border-blue-500" />
+              <pre className="font-terminal text-[clamp(13px,1.6vw,20px)] leading-relaxed text-green-400 crt-glow whitespace-pre-wrap">
                 {outputLines.slice(0, visibleLines).join("\n")}
               </pre>
             </div>
