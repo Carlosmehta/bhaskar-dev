@@ -6,7 +6,7 @@ export default function GetInTouch() {
       <div className="relative w-full h-[45vh] md:h-[60vh] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/touch.jpg"
+          src="/images/get.jpg"
           alt="Reaching out"
           className="absolute inset-0 h-full w-full object-cover grayscale contrast-125"
         />
