@@ -188,3 +188,7 @@ a {
 .crt-flicker {
   animation: flicker 6s infinite;
 }
+
+.crt-glow-cyan {
+  text-shadow: 0 0 4px rgba(103, 232, 249, 0.7);
+}
