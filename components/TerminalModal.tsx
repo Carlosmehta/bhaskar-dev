@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { createPortal } from "react-dom";
 
 const EMAIL = "you@example.com";
 
@@ -242,5 +243,7 @@ export default function TerminalModal({
         </div>
       </div>
     </div>
+  ,
+    document.body
   );
 }
