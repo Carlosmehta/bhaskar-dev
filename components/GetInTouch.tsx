@@ -17,11 +17,11 @@ export default function GetInTouch() {
         />
 
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => setOpen((prev) => !prev)}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm md:text-base font-medium text-white shadow-xl hover:scale-105 transition-transform whitespace-nowrap"
         >
-          Get in Touch
-          <span aria-hidden>↗</span>
+          {open ? "Close" : "Get in Touch"}
+          <span aria-hidden>{open ? "×" : "↗"}</span>
         </button>
       </div>
 
