@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 const EMAIL = "you@example.com";
 
@@ -109,7 +110,7 @@ export default function TerminalModal({
     }
   }
 
-  return (
+  return createPortal(
     <div className="crt-screen fixed inset-0 z-50 flex flex-col bg-black">
       {/* Top status bar */}
       <div className="flex items-center justify-between border-b border-cyan-900 px-4 py-2 font-mono text-sm text-cyan-300 crt-glow-cyan">
