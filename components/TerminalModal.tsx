@@ -53,19 +53,29 @@ export default function TerminalModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const [mounted, setMounted] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [status, setStatus] = useState<Status>("form");
   const [visibleLines, setVisibleLines] = useState(0);
   const [clock, setClock] = useState("");
 
+  // Mount on client only (createPortal needs document to exist)
   useEffect(() => {
-    if (!open) {
+    setMounted(true);
+  }, []);
+
+  // Drive the enter animation + body scroll lock + reset on close
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+      const t = requestAnimationFrame(() => setEntered(true));
+      return () => cancelAnimationFrame(t);
+    } else {
+      document.body.style.overflow = "";
+      setEntered(false);
       setStatus("form");
       setVisibleLines(0);
     }
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [open]);
 
   useEffect(() => {
@@ -83,7 +93,7 @@ export default function TerminalModal({
     return () => clearTimeout(t);
   }, [status, visibleLines]);
 
-  if (!open) return null;
+  if (!mounted || !open) return null;
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -111,138 +121,139 @@ export default function TerminalModal({
   }
 
   return createPortal(
-    <div className="crt-screen fixed inset-0 z-50 flex flex-col bg-black">
-      {/* Top status bar */}
-      <div className="flex items-center justify-between border-b border-cyan-900 px-4 py-2 font-mono text-sm text-cyan-300 crt-glow-cyan">
-        <span>
-          CPU&nbsp;&nbsp;12.6%&nbsp;&nbsp;|&nbsp;&nbsp;MEM&nbsp;&nbsp;34.2%&nbsp;&nbsp;|&nbsp;&nbsp;NET&nbsp;&nbsp;0.8/1.2G&nbsp;&nbsp;|&nbsp;&nbsp;DISK&nbsp;&nbsp;42.7%
-        </span>
-        <div className="flex items-center gap-4">
-          <span>{clock}</span>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="text-cyan-400 hover:text-cyan-200"
-          >
-            ×
-          </button>
-        </div>
-      </div>
-
-      {/* Main grid */}
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-3 md:flex-row">
-        {/* Left: decorative process table */}
-        <div className="flex-1 overflow-hidden rounded border border-cyan-900 md:max-w-[42%]">
-          <WindowBar title="htop — processes" />
-          <div className="overflow-x-auto p-2">
-            <table className="w-full whitespace-nowrap font-mono text-[11px] text-cyan-400 crt-glow-cyan">
-              <thead>
-                <tr className="text-cyan-300">
-                  <th className="pr-3 text-left">PID</th>
-                  <th className="pr-3 text-left">%CPU</th>
-                  <th className="pr-3 text-left">%MEM</th>
-                  <th className="pr-3 text-left">COMMAND</th>
-                </tr>
-              </thead>
-              <tbody>
-                {processes.map((p) => (
-                  <tr key={p.pid}>
-                    <td className="pr-3">{p.pid}</td>
-                    <td className="pr-3">{p.cpu}</td>
-                    <td className="pr-3">{p.mem}</td>
-                    <td className="pr-3">{p.cmd}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+    <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 p-3">
+      <div
+        className={`crt-screen flex h-full w-full flex-col bg-black ${
+          entered ? "terminal-enter-active" : "terminal-enter"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-cyan-900 px-4 py-2 font-mono text-sm text-cyan-300 crt-glow-cyan">
+          <span>
+            CPU&nbsp;&nbsp;12.6%&nbsp;&nbsp;|&nbsp;&nbsp;MEM&nbsp;&nbsp;34.2%&nbsp;&nbsp;|&nbsp;&nbsp;NET&nbsp;&nbsp;0.8/1.2G&nbsp;&nbsp;|&nbsp;&nbsp;DISK&nbsp;&nbsp;42.7%
+          </span>
+          <div className="flex items-center gap-4">
+            <span>{clock}</span>
+            <button
+              onClick={onClose}
+              aria-label="Close"
+              className="text-cyan-400 hover:text-cyan-200"
+            >
+              ×
+            </button>
           </div>
         </div>
 
-        {/* Right: contact form + output console, stacked */}
-        <div className="flex flex-1 flex-col gap-3">
-          <div className="rounded border border-cyan-900">
-            <WindowBar title="contact.sh — bash — 80x24" />
-            <div className="p-4">
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                <input
-                  type="checkbox"
-                  name="botcheck"
-                  className="hidden"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0 font-mono text-sm text-cyan-500">
-                    NAME:
-                  </span>
-                  <input name="name" required className={fieldClass} />
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0 font-mono text-sm text-cyan-500">
-                    E-MAIL:
-                  </span>
+        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-3 md:flex-row">
+          <div className="flex-1 overflow-hidden rounded border border-cyan-900 md:max-w-[42%]">
+            <WindowBar title="htop — processes" />
+            <div className="overflow-x-auto p-2">
+              <table className="w-full whitespace-nowrap font-mono text-[11px] text-cyan-400 crt-glow-cyan">
+                <thead>
+                  <tr className="text-cyan-300">
+                    <th className="pr-3 text-left">PID</th>
+                    <th className="pr-3 text-left">%CPU</th>
+                    <th className="pr-3 text-left">%MEM</th>
+                    <th className="pr-3 text-left">COMMAND</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {processes.map((p) => (
+                    <tr key={p.pid}>
+                      <td className="pr-3">{p.pid}</td>
+                      <td className="pr-3">{p.cpu}</td>
+                      <td className="pr-3">{p.mem}</td>
+                      <td className="pr-3">{p.cmd}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="flex flex-1 flex-col gap-3">
+            <div className="rounded border border-cyan-900">
+              <WindowBar title="contact.sh — bash — 80x24" />
+              <div className="p-4">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                   <input
-                    name="email"
-                    type="email"
-                    required
-                    className={fieldClass}
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
                   />
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0 font-mono text-sm text-cyan-500">
-                    PHONE:
-                  </span>
-                  <input name="phone" className={fieldClass} />
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="shrink-0 font-mono text-sm text-cyan-500">
-                    MESSAGE:
-                  </span>
-                  <textarea
-                    name="message"
-                    required
-                    rows={3}
-                    className={fieldClass}
-                  />
-                </div>
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0 font-mono text-sm text-cyan-500">
+                      NAME:
+                    </span>
+                    <input name="name" required className={fieldClass} />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0 font-mono text-sm text-cyan-500">
+                      E-MAIL:
+                    </span>
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0 font-mono text-sm text-cyan-500">
+                      PHONE:
+                    </span>
+                    <input name="phone" className={fieldClass} />
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="shrink-0 font-mono text-sm text-cyan-500">
+                      MESSAGE:
+                    </span>
+                    <textarea
+                      name="message"
+                      required
+                      rows={3}
+                      className={fieldClass}
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="mt-1 self-start font-mono text-sm text-cyan-300 crt-glow-cyan hover:text-cyan-100 disabled:opacity-50"
-                >
-                  {status === "sending"
-                    ? "./transmitting..."
-                    : "[ ./submit.sh ]"}
-                </button>
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="mt-1 self-start font-mono text-sm text-cyan-300 crt-glow-cyan hover:text-cyan-100 disabled:opacity-50"
+                  >
+                    {status === "sending"
+                      ? "./transmitting..."
+                      : "[ ./submit.sh ]"}
+                  </button>
 
-                {status === "error" && (
-                  <p className="font-mono text-xs text-red-500">
-                    TRANSMISSION FAILED — email {EMAIL} directly.
+                  {status === "error" && (
+                    <p className="font-mono text-xs text-red-500">
+                      TRANSMISSION FAILED — email {EMAIL} directly.
+                    </p>
+                  )}
+                </form>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-hidden rounded border border-cyan-900">
+              <WindowBar title="tail -f transmission.log" />
+              <div className="p-4">
+                {status === "done" ? (
+                  <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-cyan-300 crt-glow-cyan">
+                    {outputLines.slice(0, visibleLines).join("\n")}
+                  </pre>
+                ) : (
+                  <p className="font-mono text-sm text-cyan-800">
+                    awaiting transmission...
                   </p>
                 )}
-              </form>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-hidden rounded border border-cyan-900">
-            <WindowBar title="tail -f transmission.log" />
-            <div className="p-4">
-              {status === "done" ? (
-                <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-cyan-300 crt-glow-cyan">
-                  {outputLines.slice(0, visibleLines).join("\n")}
-                </pre>
-              ) : (
-                <p className="font-mono text-sm text-cyan-800">
-                  awaiting transmission...
-                </p>
-              )}
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  ,
+    </div>,
     document.body
   );
 }
