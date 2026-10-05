@@ -3,8 +3,8 @@ const SECOND = "DEVSECOPS";
 const EMAIL = "bhaskarmehta.dev@gmail.com";
 
 const social = [
-  { label: "GitHub", <a href: "https://github.com/Carlosmehta" target="_blank" rel="noopener noreferrer">GitHub</a> },
-  { label: "LinkedIn", <a href: "https://www.linkedin.com/in/bhaskar-mehta-007b0020b/" target="blank" rel="noopener noreferrer"> linkedIn</a> },
+  { label: "GitHub", href: "https://github.com/Carlosmehta"  },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/bhaskar-mehta-007b0020b/"  },
   { label: "X / Twitter", href: "#" },
 ];
 
