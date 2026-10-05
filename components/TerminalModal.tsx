@@ -88,10 +88,12 @@ export default function TerminalModal({
 
   useEffect(() => {
     if (status !== "done") return;
-    if (visibleLines >= outputLines.length) return;
-    const t = setTimeout(() => setVisibleLines((v) => v + 1), 350);
+    if (visibleLines < outputLines.length) return;
+    const t = setTimeout(() => {
+      onClose();
+    }, 5000);
     return () => clearTimeout(t);
-  }, [status, visibleLines]);
+  }, [status, visibleLines, onClose]);
 
   if (!mounted || !open) return null;
 
