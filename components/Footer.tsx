@@ -1,6 +1,6 @@
 const FIRST = "BHASKAR";
 const SECOND = "DEVSECOPS";
-const EMAIL = "you@example.com";
+const EMAIL = "bhaskarmehta.dev@gmail.com";
 
 const social = [
   { label: "GitHub", href: "#" },
