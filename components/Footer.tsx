@@ -5,7 +5,6 @@ const EMAIL = "bhaskarmehta.dev@gmail.com";
 const social = [
   { label: "GitHub", href: "https://github.com/Carlosmehta"  },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/bhaskar-mehta-007b0020b/"  },
-  { label: "X / Twitter", href: "#" },
 ];
 
 const outline = { WebkitTextStroke: "2px rgba(255,255,255,0.7)" };
