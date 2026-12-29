@@ -33,7 +33,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="relative w-full min-h-screen bg-black overflow-hidden px-6 py-24 md:py-32">
+    <section id="skills" className="relative w-full min-h-screen bg-black overflow-hidden px-6 py-24 md:py-32">
       {/* Floating accent shapes, consistent with About Me */}
       <div className="absolute top-[10%] right-[8%] w-20 h-20 md:w-28 md:h-28 animate-float">
         <div className="w-full h-full rounded-2xl bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600 opacity-80 shadow-2xl shadow-blue-500/20" />

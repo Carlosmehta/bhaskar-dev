@@ -22,8 +22,11 @@ export default function Hero() {
         <p className="font-hand text-2xl text-white/70">Hey, I&apos;m</p>
 
         <h1 className="mt-4 text-[11vw] leading-none lg:text-[6.4vw]">
+          <span className="sr-only">Bhaskar Mehta</span>
+          <span aria-hidden="true" className="block">
           <TornText text="BHASKAR" accents={[2, 6]} />
           <TornText text="MEHTA" accents={[1, 3]} className="mt-[0.12em]" />
+          </span>
         </h1>
 
         <p className="mt-10 max-w-2xl font-mono text-sm leading-relaxed text-white/75 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)]">

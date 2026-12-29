@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Caveat, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import MotionProvider from "@/components/MotionProvider";
 import CustomCursor from "@/components/CustomCursor";
 
 const inter = Inter({
@@ -33,9 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${anton.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CustomCursor />
-        <Navbar />
-        {children}
+        <MotionProvider>
+          <CustomCursor />
+          <Navbar />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

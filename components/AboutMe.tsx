@@ -1,6 +1,6 @@
 export default function AboutMe() {
   return (
-    <section className="relative w-full min-h-screen bg-black flex items-center justify-center overflow-hidden px-6">
+    <section id="about" className="relative w-full min-h-screen bg-black flex items-center justify-center overflow-hidden px-6">
       {/* Floating shape - top left (silver asterisk) */}
       <div className="absolute top-[15%] left-[8%] w-20 h-20 md:w-28 md:h-28 animate-float-slow">
         <div className="w-full h-full rounded-2xl bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600 opacity-90 blur-[1px] rotate-45 shadow-2xl shadow-white/10" />
@@ -18,14 +18,14 @@ export default function AboutMe() {
 
       {/* Center content */}
       <div className="relative z-10 text-center max-w-2xl">
-        <h1
+        <h2
           className="text-6xl md:text-8xl font-extrabold tracking-tight text-transparent mb-8"
           style={{
             WebkitTextStroke: "2px rgba(255,255,255,0.7)",
           }}
         >
           ABOUT ME
-        </h1>
+        </h2>
         <p className="text-gray-300 text-base md:text-lg leading-relaxed">
           With over 3+ of experience, I specialize in DevSecOps —
           securing pipelines, hardening infrastructure, and I love

@@ -32,7 +32,7 @@ export default function Navbar() {
             />
           </Link>
 
-          <div className="hidden items-center justify-center gap-8 md:flex">
+          <div className="order-last col-span-3 flex items-center justify-center gap-8 md:order-none md:col-span-1">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -47,7 +47,7 @@ export default function Navbar() {
           </div>
 
           <div className="glass flex items-center gap-2 rounded-full px-4 py-2 text-xs text-white/60">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-green-400 motion-reduce:animate-none" />
             Available
           </div>
         </nav>

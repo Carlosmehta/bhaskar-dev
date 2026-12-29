@@ -104,16 +104,13 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
-@media (min-width: 768px) {
-  body {
+@media (min-width: 768px) and (pointer: fine) {
+  .custom-cursor body {
     cursor: none;
   }
 
-  a,
-  button,
-  input,
-  textarea,
-  select {
+  .custom-cursor a,
+  .custom-cursor button {
     cursor: none;
   }
 }
@@ -203,4 +200,15 @@ a {
   opacity: 1;
   transform: perspective(1200px) rotateX(0deg) scale(1) translateY(0);
   transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
 }

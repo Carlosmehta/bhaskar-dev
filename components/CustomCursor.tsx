@@ -19,6 +19,8 @@ export default function CustomCursor() {
         y: event.clientY,
       });
 
+      // hide the native cursor only once the custom one is working
+      document.documentElement.classList.add("custom-cursor");
       setIsVisible(true);
     };
 
@@ -41,6 +43,7 @@ export default function CustomCursor() {
     document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      document.documentElement.classList.remove("custom-cursor");
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseleave", handleMouseLeave);

@@ -82,7 +82,7 @@ function Tile({
 
 export default function Projects() {
   return (
-    <section className="relative w-full bg-black px-4 md:px-6 py-24 md:py-32">
+    <section id="work" className="relative w-full bg-black px-4 md:px-6 py-24 md:py-32">
       <h2
         className="text-6xl md:text-8xl font-extrabold tracking-tight text-transparent mb-16 text-center"
         style={{ WebkitTextStroke: "2px rgba(255,255,255,0.7)" }}
@@ -95,7 +95,7 @@ export default function Projects() {
           <article
             key={project.number}
             className={cardClass}
-            style={{ top: `${96 + i * 56}px` }}
+            style={{ top: `${112 + i * 56}px` }}
           >
             <div className="flex items-center justify-between mb-4 md:mb-6">
               <div className="flex items-center gap-4">
